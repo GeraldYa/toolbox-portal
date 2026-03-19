@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墨的工具箱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background -->
+  <div id="bg-layer-a" class="bg-layer active"></div>
+  <div id="bg-layer-b" class="bg-layer"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- App Launcher -->
+  <div id="launcher" class="screen active">
+    <div class="launcher-header">
+      <div class="hero-time" id="hero-time">--:--</div>
+      <div class="hero-date" id="hero-date"></div>
+      <div class="hero-weather" id="hero-weather">
+        <span id="weather-icon">🌡️</span>
+        <span id="weather-temp">--°C</span>
+        <span class="weather-sep">|</span>
+        <span id="weather-desc">加载中</span>
+        <span class="weather-sep">|</span>
+        <span class="weather-city">Niagara Falls</span>
+      </div>
+    </div>
+    <div id="app-grid" class="app-grid"></div>
+    <button id="edit-mode-btn" class="edit-mode-btn" title="编辑布局">✏️</button>
+  </div>
+
+  <!-- Password Modal -->
+  <div id="password-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-title">🔒 需要密码</div>
+      <input id="password-input" type="password" class="modal-input" placeholder="输入访问密码">
+      <div id="password-error" class="modal-error"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="modal-btn cancel">取消</button>
+        <button id="modal-confirm" class="modal-btn confirm">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

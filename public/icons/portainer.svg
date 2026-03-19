@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081a28"/>
+      <stop offset="100%" stop-color="#040f18"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="url(#bg)"/>
+  <!-- Container stack (3D boxes) -->
+  <g stroke="#13BEF9" stroke-width="1.5" fill="none">
+    <!-- Bottom container -->
+    <path d="M18,52 L40,60 L62,52 L62,44 L40,52 L18,44 Z" fill="#0a2030"/>
+    <path d="M18,44 L40,52 L62,44 L40,36 Z" fill="#0d2840"/>
+    <!-- Top container -->
+    <path d="M18,40 L40,48 L62,40 L62,32 L40,40 L18,32 Z" fill="#0a2030"/>
+    <path d="M18,32 L40,40 L62,32 L40,24 Z" fill="#0d2840"/>
+  </g>
+  <!-- Whale tail hint -->
+  <path d="M50,20 Q54,16 58,20" stroke="#13BEF9" stroke-width="1.5" fill="none" opacity="0.5"/>
+</svg>

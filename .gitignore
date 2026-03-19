@@ -1,0 +1,4 @@
+node_modules/
+logs/
+usage.json
+.sessions.json

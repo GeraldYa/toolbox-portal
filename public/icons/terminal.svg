@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a2a25"/>
+      <stop offset="100%" stop-color="#051a15"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="url(#bg)"/>
+  <!-- Terminal window -->
+  <rect x="14" y="18" width="52" height="44" rx="6" fill="#0a1f1c" stroke="#4EC9B0" stroke-width="1.5"/>
+  <!-- Title bar dots -->
+  <circle cx="22" cy="25" r="2" fill="#E53E3E" opacity="0.8"/>
+  <circle cx="29" cy="25" r="2" fill="#F5A623" opacity="0.8"/>
+  <circle cx="36" cy="25" r="2" fill="#4EC9B0" opacity="0.8"/>
+  <!-- Prompt -->
+  <text x="20" y="42" font-family="monospace" font-size="13" font-weight="bold" fill="#4EC9B0">$_</text>
+  <!-- Command text -->
+  <line x1="38" y1="39" x2="54" y2="39" stroke="#4EC9B0" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <!-- Output line -->
+  <line x1="20" y1="50" x2="48" y2="50" stroke="#4EC9B0" stroke-width="1" opacity="0.25" stroke-linecap="round"/>
+</svg>

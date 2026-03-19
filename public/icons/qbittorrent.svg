@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1a2e"/>
+      <stop offset="100%" stop-color="#080f1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="url(#bg)"/>
+  <!-- Cloud -->
+  <path d="M24,40 C20,40 18,36 20,32 C22,28 26,26 30,28 C32,22 38,20 44,22 C50,24 52,28 52,32 C56,32 60,36 58,40 C56,44 52,44 52,44 L24,44 Z" fill="none" stroke="#2F67BA" stroke-width="2"/>
+  <!-- Download arrow -->
+  <line x1="40" y1="36" x2="40" y2="56" stroke="#4A90FF" stroke-width="2.5" stroke-linecap="round"/>
+  <polyline points="33,50 40,57 47,50" fill="none" stroke="#4A90FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Speed lines -->
+  <line x1="26" y1="52" x2="32" y2="52" stroke="#2F67BA" stroke-width="1" opacity="0.4" stroke-linecap="round"/>
+  <line x1="48" y1="48" x2="54" y2="48" stroke="#2F67BA" stroke-width="1" opacity="0.4" stroke-linecap="round"/>
+</svg>

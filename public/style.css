@@ -1,0 +1,348 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --border: #333;
+  --text: #e0e0e0;
+  --text-dim: #888;
+  --accent: #6c5ce7;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* === Background === */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 3s ease;
+  opacity: 0;
+}
+
+.bg-layer.active {
+  opacity: 1;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+#launcher {
+  position: relative;
+  z-index: 1;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+#launcher {
+  overflow-y: auto;
+}
+
+/* === Launcher === */
+.launcher-header {
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+
+.hero-time {
+  font-size: 4rem;
+  font-weight: 200;
+  letter-spacing: 4px;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.hero-date {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.hero-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(26, 26, 26, 0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.weather-sep {
+  color: var(--border);
+}
+
+#weather-desc {
+  color: var(--text-dim);
+}
+
+.weather-city {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+/* === App Grid === */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 0 40px 40px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-card {
+  background: rgba(26, 26, 26, 0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(108, 92, 231, 0.15);
+}
+
+/* Drag & drop */
+.app-card.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.app-card.drop-before {
+  border-left: 3px solid var(--accent);
+  box-shadow: -4px 0 12px rgba(108, 92, 231, 0.4);
+}
+
+.app-card.drop-after {
+  border-right: 3px solid var(--accent);
+  box-shadow: 4px 0 12px rgba(108, 92, 231, 0.4);
+}
+
+.app-grid.editing .app-card {
+  animation: wiggle 0.3s ease-in-out infinite alternate;
+  cursor: grab;
+}
+
+.app-grid.editing .app-card:nth-child(even) {
+  animation-delay: 0.15s;
+}
+
+.app-grid.editing .app-card:active {
+  cursor: grabbing;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(-0.8deg); }
+  100% { transform: rotate(0.8deg); }
+}
+
+.edit-mode-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10;
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-mode-btn:hover {
+  background: rgba(108, 92, 231, 0.4);
+  border-color: var(--accent);
+}
+
+.edit-mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.app-icon {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.app-icon-img {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 14px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+  transition: transform 0.2s ease;
+}
+
+.app-card:hover .app-icon-img {
+  transform: scale(1.1);
+}
+
+.app-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.app-desc {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* === Password Modal === */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  width: 320px;
+  text-align: center;
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.modal-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.modal-input:focus {
+  border-color: var(--accent);
+}
+
+.modal-error {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  height: 20px;
+  line-height: 20px;
+  margin-top: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.modal-btn.cancel {
+  background: none;
+  color: var(--text-dim);
+}
+
+.modal-btn.cancel:hover {
+  border-color: var(--text-dim);
+}
+
+.modal-btn.confirm {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.modal-btn.confirm:hover {
+  opacity: 0.85;
+}
+
+/* Protected tool lock indicator */
+.app-card.protected .app-name::after {
+  content: ' 🔒';
+  font-size: 0.75rem;
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a1210"/>
+      <stop offset="100%" stop-color="#1a0805"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="url(#bg)"/>
+  <!-- Clapperboard base -->
+  <rect x="16" y="30" width="48" height="30" rx="3" fill="#3d1510" stroke="#E53E3E" stroke-width="1.5"/>
+  <!-- Clapperboard top -->
+  <path d="M16,30 L16,22 C16,20.9 16.9,20 18,20 L62,20 C63.1,20 64,20.9 64,22 L64,30 Z" fill="#E53E3E"/>
+  <!-- Stripes -->
+  <g stroke="#1a0805" stroke-width="2.5">
+    <line x1="24" y1="20" x2="28" y2="30"/>
+    <line x1="34" y1="20" x2="38" y2="30"/>
+    <line x1="44" y1="20" x2="48" y2="30"/>
+  </g>
+  <!-- Text lines -->
+  <line x1="22" y1="40" x2="42" y2="40" stroke="#E53E3E" stroke-width="1.5" opacity="0.5"/>
+  <line x1="22" y1="46" x2="36" y2="46" stroke="#E53E3E" stroke-width="1.5" opacity="0.4"/>
+</svg>
