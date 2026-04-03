@@ -2,7 +2,11 @@
 let treeData = [];
 let currentFile = null;
 let sortBy = 'date';
-let expandedDirs = new Set();
+let expandedDirs = new Set(JSON.parse(localStorage.getItem('docs-expanded') || '[]'));
+
+function saveExpandedDirs() {
+  localStorage.setItem('docs-expanded', JSON.stringify([...expandedDirs]));
+}
 
 // DOM references
 const sidebar = document.getElementById('sidebar');
@@ -143,14 +147,17 @@ function createDirNode(node, depth) {
         });
         setTimeout(() => {
           expandedDirs.delete(node.path);
+          saveExpandedDirs();
           renderTree(searchInput.value);
         }, 300);
       } else {
         expandedDirs.delete(node.path);
+        saveExpandedDirs();
         renderTree(searchInput.value);
       }
     } else {
       expandedDirs.add(node.path);
+      saveExpandedDirs();
       renderTree(searchInput.value);
       // Expand animation - find the newly rendered childWrap after render
       requestAnimationFrame(() => {
@@ -273,7 +280,9 @@ async function openFile(filePath) {
         }
       });
       postProcessToc(renderedContent);
+      buildTocNav(renderedContent);
     } else {
+      clearTocNav();
       renderedContent.className = 'plain-text';
       renderedContent.textContent = data.content;
     }
@@ -546,6 +555,41 @@ async function checkAuth() {
   } catch { return false; }
 }
 
+// === TOC Navigation ===
+function buildTocNav(container) {
+  clearTocNav();
+  const headings = container.querySelectorAll('h1, h2, h3');
+  if (headings.length < 3) return; // Not worth showing for short docs
+
+  const tocEl = document.createElement('div');
+  tocEl.id = 'toc-nav';
+  tocEl.className = 'toc-nav';
+  const title = document.createElement('div');
+  title.className = 'toc-title';
+  title.textContent = '目录';
+  tocEl.appendChild(title);
+
+  headings.forEach(h => {
+    if (!h.id) h.id = h.textContent.trim().replace(/\s+/g, '-').replace(/[^\w\u4e00-\u9fff-]/g, '').substring(0, 60);
+    const item = document.createElement('a');
+    item.className = 'toc-item toc-' + h.tagName.toLowerCase();
+    item.textContent = h.textContent.trim();
+    item.href = '#' + h.id;
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    tocEl.appendChild(item);
+  });
+
+  document.getElementById('content').appendChild(tocEl);
+}
+
+function clearTocNav() {
+  const existing = document.getElementById('toc-nav');
+  if (existing) existing.remove();
+}
+
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   loginError.textContent = '';
@@ -577,6 +621,21 @@ function initApp() {
   });
 }
 
+
+// Copy protection: block on WAN, allow on LAN
+fetch('/api/tools').then(r => r.json()).then(d => {
+  if (!d.internal) {
+    renderedContent.style.userSelect = 'none';
+    renderedContent.style.webkitUserSelect = 'none';
+    renderedContent.addEventListener('copy', e => e.preventDefault());
+    renderedContent.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'a' || e.key === 'u')) {
+        if (renderedContent.style.display !== 'none') e.preventDefault();
+      }
+    });
+  }
+}).catch(() => {});
 
 // Init: no auth required, start directly
 loginOverlay.classList.add('hidden');

@@ -330,7 +330,7 @@ function updateClock() {
   }
 }
 updateClock();
-setInterval(updateClock, 10000);
+setInterval(updateClock, 1000);
 
 // === Weather ===
 const WEATHER_ZH = {
@@ -413,7 +413,8 @@ function showContextMenu(x, y, tool) {
   ctxMenu = document.createElement('div');
   ctxMenu.className = 'ctx-menu';
   const name = tool.name[lang] || tool.name;
-  ctxMenu.innerHTML = `<div class="ctx-item ctx-delete" data-id="${tool.id}">删除「${name}」</div>`;
+  const delLabel = lang === 'zh' ? `删除「${name}」` : `Remove "${name}"`;
+  ctxMenu.innerHTML = `<div class="ctx-item ctx-delete" data-id="${tool.id}">${delLabel}</div>`;
   ctxMenu.style.left = Math.min(x, window.innerWidth - 160) + 'px';
   ctxMenu.style.top = Math.min(y, window.innerHeight - 40) + 'px';
   document.body.appendChild(ctxMenu);

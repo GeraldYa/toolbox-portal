@@ -234,6 +234,13 @@ const TOOLS = [
     description: { zh: 'AI 角色扮演创作平台', en: 'AI character roleplay platform' },
     external: 'https://www.dzmm.ai/',
   },
+  {
+    id: 'github',
+    category: 'external',
+    name: { zh: 'GitHub', en: 'GitHub' },
+    description: { zh: '个人主页 & 代码仓库', en: 'Profile & repositories' },
+    external: 'https://github.com/geraldya',
+  },
 ];
 
 app.use(express.json());
