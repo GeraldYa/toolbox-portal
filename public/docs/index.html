@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>文档阅读器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <div id="login-overlay">
+    <div class="login-box">
+      <div class="login-icon">🔒</div>
+      <h2>文档阅读器</h2>
+      <p>请登录以继续访问</p>
+      <form id="login-form">
+        <input type="text" id="login-user" placeholder="用户名" autocomplete="username" required>
+        <input type="password" id="login-pass" placeholder="密码" autocomplete="current-password" required>
+        <button type="submit">登录</button>
+        <div id="login-error"></div>
+      </form>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="back-link" title="返回工具箱">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </a>
+      <h2>文档</h2>
+      <button id="sidebar-close" title="关闭">&times;</button>
+    </div>
+    <div class="sidebar-search">
+      <input type="text" id="search-input" placeholder="搜索文件...">
+    </div>
+    <div class="sidebar-controls">
+      <div class="sidebar-sort">
+        <button class="sort-btn active" data-sort="date">最近修改</button>
+        <button class="sort-btn" data-sort="name">名称</button>
+      </div>
+      <button id="refresh-btn" class="refresh-btn" title="刷新文件列表">&#x21bb;</button>
+    </div>
+    <nav id="file-list"></nav>
+    <div class="sidebar-footer">
+      <span id="file-count"></span>
+    </div>
+  </aside>
+
+  <main id="content">
+    <header id="content-header">
+      <button id="menu-btn" title="文件列表">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div id="breadcrumb"></div>
+      <div id="file-meta"></div>
+      <button id="share-btn" title="复制短链接" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+      <button id="delete-btn" title="删除文件" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+      </button>
+    </header>
+    <div id="reader">
+      <div id="welcome">
+        <div class="welcome-icon">📖</div>
+        <h1>文档阅读器</h1>
+        <p>从左侧选择一个文件开始阅读</p>
+        <p class="welcome-hint">支持 Markdown、纯文本等格式</p>
+      </div>
+      <article id="rendered-content" style="display:none"></article>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="docs.js"></script>
+</body>
+</html>

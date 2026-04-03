@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2244"/>
+      <stop offset="100%" stop-color="#0f152e"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="url(#bg)"/>
+  <!-- Map pin -->
+  <path d="M30 22C30 16 36 12 40 12C44 12 50 16 50 22C50 30 40 40 40 40C40 40 30 30 30 22Z" fill="rgba(59,130,246,0.1)" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="40" cy="22" r="5" fill="#3b82f6" opacity="0.6"/>
+  <!-- Route lines -->
+  <path d="M22 52L36 46L50 54L64 44" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dots on route -->
+  <circle cx="22" cy="52" r="3" fill="#3b82f6"/>
+  <circle cx="36" cy="46" r="3" fill="#3b82f6"/>
+  <circle cx="50" cy="54" r="3" fill="#3b82f6"/>
+  <circle cx="64" cy="44" r="3" fill="#3b82f6"/>
+  <!-- Lightning bolt -->
+  <path d="M56 58L52 64L56 64L53 70" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

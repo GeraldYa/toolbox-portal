@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#7f1d1d"/>
+  <!-- Magnet shape -->
+  <path d="M30 30 L30 55 Q30 72 50 72 Q70 72 70 55 L70 30 L58 30 L58 55 Q58 60 50 60 Q42 60 42 55 L42 30 Z" fill="white" opacity="0.95"/>
+  <!-- Magnet poles -->
+  <rect x="22" y="22" width="20" height="12" rx="4" fill="#ef4444"/>
+  <rect x="58" y="22" width="20" height="12" rx="4" fill="#3b82f6"/>
+</svg>

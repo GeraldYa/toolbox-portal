@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>墨的工具箱</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <!-- Background -->
@@ -27,22 +28,34 @@
       </div>
     </div>
     <div id="app-grid" class="app-grid"></div>
-    <button id="edit-mode-btn" class="edit-mode-btn" title="编辑布局">✏️</button>
+    <button id="lang-btn" class="lang-btn" title="切换语言">EN</button>
   </div>
+
+  <!-- Fixed buttons (outside launcher to avoid overflow issues) -->
+  <div class="fixed-buttons">
+    <button id="net-mode-btn" class="fab-btn" title="切换网络模式">
+      <span id="icon-wan" class="fab-icon-text">🌐</span>
+      <span id="icon-lan" class="fab-icon-text" style="display:none">🏠</span>
+    </button>
+    <button id="edit-mode-btn" class="fab-btn" title="编辑布局">
+      <span class="fab-icon-text">✏️</span>
+    </button>
+  </div>
+  <div id="toast" class="toast"></div>
 
   <!-- Password Modal -->
   <div id="password-modal" class="modal-overlay">
     <div class="modal">
-      <div class="modal-title">🔒 需要密码</div>
-      <input id="password-input" type="password" class="modal-input" placeholder="输入访问密码">
+      <div class="modal-title" data-i18n="modalTitle">🔒 需要密码</div>
+      <input id="password-input" type="password" class="modal-input" data-i18n-placeholder="modalPlaceholder" placeholder="输入访问密码">
       <div id="password-error" class="modal-error"></div>
       <div class="modal-actions">
-        <button id="modal-cancel" class="modal-btn cancel">取消</button>
-        <button id="modal-confirm" class="modal-btn confirm">确认</button>
+        <button id="modal-cancel" class="modal-btn cancel" data-i18n="cancel">取消</button>
+        <button id="modal-confirm" class="modal-btn confirm" data-i18n="confirm">确认</button>
       </div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

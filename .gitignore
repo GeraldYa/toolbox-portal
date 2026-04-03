@@ -1,4 +1,21 @@
 node_modules/
 logs/
-usage.json
+*.log
+
+# Runtime data
+usage-history.json
+hidden-tools.json
 .sessions.json
+
+# Environment
+.env
+
+# External project (has its own repo)
+sun-panel/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated icons (large PNGs from AI generation)
+public/icons/*.png

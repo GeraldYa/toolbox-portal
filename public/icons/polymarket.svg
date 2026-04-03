@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1D0F"/>
+      <stop offset="100%" stop-color="#061A12"/>
+    </linearGradient>
+    <linearGradient id="ln" x1="4" y1="24" x2="28" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D395"/>
+      <stop offset="100%" stop-color="#7CFFCB"/>
+    </linearGradient>
+    <filter id="g"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#bg)"/>
+  <path d="M6,23 L11,17 L15,19 L20,11 L25,7 L25,25 L6,25 Z" fill="#00D395" fill-opacity="0.15"/>
+  <polyline points="6,23 11,17 15,19 20,11 25,7" stroke="url(#ln)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#g)"/>
+  <circle cx="25" cy="7" r="2.5" fill="#7CFFCB"/>
+</svg>

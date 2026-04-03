@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#1E3A8A"/>
+  <!-- Stylized whale / DeepSeek shape -->
+  <ellipse cx="50" cy="56" rx="26" ry="16" fill="white" opacity="0.95"/>
+  <path d="M24 56 Q18 42 30 36 Q38 32 50 34 Q62 32 70 36 Q82 42 76 56" fill="#1E3A8A"/>
+  <path d="M50 34 Q50 22 58 18 Q54 26 56 34" fill="white" opacity="0.8"/>
+  <!-- Eye -->
+  <circle cx="38" cy="52" r="3.5" fill="#1E3A8A"/>
+  <circle cx="38" cy="52" r="1.5" fill="white"/>
+  <!-- Tail -->
+  <path d="M72 60 Q82 54 84 64 Q80 68 72 64Z" fill="white" opacity="0.9"/>
+</svg>

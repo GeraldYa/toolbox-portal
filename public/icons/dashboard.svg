@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2040"/>
+      <stop offset="100%" stop-color="#0f1530"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="url(#bg)"/>
+  <!-- Grid panels -->
+  <rect x="14" y="14" width="24" height="20" rx="3" fill="rgba(96,165,250,0.1)" stroke="#60a5fa" stroke-width="1.5"/>
+  <rect x="42" y="14" width="24" height="20" rx="3" fill="rgba(167,139,250,0.1)" stroke="#a78bfa" stroke-width="1.5"/>
+  <rect x="14" y="38" width="24" height="20" rx="3" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.5"/>
+  <rect x="42" y="38" width="24" height="20" rx="3" fill="rgba(74,222,128,0.1)" stroke="#4ade80" stroke-width="1.5"/>
+  <!-- Mini chart in top-left -->
+  <path d="M18 28L22 24L26 26L30 20L34 22" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Mini bars in top-right -->
+  <rect x="46" y="26" width="4" height="4" rx="1" fill="#a78bfa" opacity="0.6"/>
+  <rect x="52" y="22" width="4" height="8" rx="1" fill="#a78bfa" opacity="0.8"/>
+  <rect x="58" y="18" width="4" height="12" rx="1" fill="#a78bfa"/>
+  <!-- Dot in bottom-left -->
+  <circle cx="26" cy="48" r="5" fill="rgba(34,211,238,0.2)" stroke="#22d3ee" stroke-width="1.5"/>
+  <circle cx="26" cy="48" r="2" fill="#22d3ee"/>
+  <!-- Toggle in bottom-right -->
+  <rect x="46" y="45" width="16" height="8" rx="4" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="1.5"/>
+  <circle cx="58" cy="49" r="3" fill="#4ade80"/>
+  <!-- Bottom status bar -->
+  <rect x="14" y="62" width="52" height="6" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <rect x="15" y="63" width="20" height="4" rx="2" fill="#60a5fa" opacity="0.4"/>
+</svg>

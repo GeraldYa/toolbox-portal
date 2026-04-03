@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude 用量监控</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="usage.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    </a>
+    <h1>📊 Claude 用量监控</h1>
+    <span id="update-time" class="update-time"></span>
+  </header>
+
+  <div class="grid">
+    <!-- 5-hour gauge -->
+    <div class="card gauge-card">
+      <div class="gauge-label">5 小时用量</div>
+      <div class="gauge-ring" id="gauge-5h">
+        <svg viewBox="0 0 120 120">
+          <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+          <circle class="gauge-fill" cx="60" cy="60" r="52" id="fill-5h"/>
+        </svg>
+        <div class="gauge-text">
+          <span class="gauge-pct" id="pct-5h">--%</span>
+        </div>
+      </div>
+      <div class="gauge-reset" id="reset-5h">重置于 --</div>
+    </div>
+
+    <!-- 7-day gauge -->
+    <div class="card gauge-card">
+      <div class="gauge-label">7 天用量</div>
+      <div class="gauge-ring" id="gauge-7d">
+        <svg viewBox="0 0 120 120">
+          <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+          <circle class="gauge-fill" cx="60" cy="60" r="52" id="fill-7d"/>
+        </svg>
+        <div class="gauge-text">
+          <span class="gauge-pct" id="pct-7d">--%</span>
+        </div>
+      </div>
+      <div class="gauge-reset" id="reset-7d">重置于 --</div>
+    </div>
+
+    <!-- Sonnet 7-day gauge -->
+    <div class="card gauge-card">
+      <div class="gauge-label">Sonnet 7 天</div>
+      <div class="gauge-ring" id="gauge-sonnet">
+        <svg viewBox="0 0 120 120">
+          <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+          <circle class="gauge-fill" cx="60" cy="60" r="52" id="fill-sonnet"/>
+        </svg>
+        <div class="gauge-text">
+          <span class="gauge-pct" id="pct-sonnet">--%</span>
+        </div>
+      </div>
+      <div class="gauge-reset" id="reset-sonnet">重置于 --</div>
+    </div>
+  </div>
+
+  <!-- Trend controls -->
+  <div class="trend-controls">
+    <span class="trend-title">📈 用量趋势</span>
+    <div class="range-btns">
+      <button class="range-btn active" data-days="1">24h</button>
+      <button class="range-btn" data-days="7">7天</button>
+      <button class="range-btn" data-days="30">30天</button>
+    </div>
+  </div>
+
+  <!-- 5h trend -->
+  <div class="card chart-card">
+    <div class="chart-label">5 小时用量趋势</div>
+    <canvas id="chart-5h" height="220"></canvas>
+  </div>
+
+  <!-- 7d trend -->
+  <div class="card chart-card">
+    <div class="chart-label">7 天用量趋势</div>
+    <canvas id="chart-7d" height="220"></canvas>
+  </div>
+
+  <!-- Sonnet trend -->
+  <div class="card chart-card">
+    <div class="chart-label">Sonnet 7 天用量趋势</div>
+    <canvas id="chart-sonnet" height="220"></canvas>
+  </div>
+
+  <script src="usage.js"></script>
+</body>
+</html>
